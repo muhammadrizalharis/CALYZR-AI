@@ -1,0 +1,15 @@
+name: Usulkan perbaikan
+description: Ide untuk fitur, asisten, atau penyedia model baru
+labels: [enhancement]
+body:
+  - type: textarea
+    id: kebutuhan
+    attributes:
+      label: Masalah apa yang ingin diselesaikan?
+    validations:
+      required: true
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulan Anda
+      description: Untuk perubahan pencarian, sertakan hasil `npm run mutu` sebelum dan sesudahnya.

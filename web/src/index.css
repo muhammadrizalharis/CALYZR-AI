@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './markdown/markdown.css';
+
+/* Nama warna yang dipakai komponen. Nilainya mengikuti tema di atribut data-tema. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #0a0c11;
+  --panel: #0e131b;
+  --raised: #17202e;
+  --line: #243247;
+  --text: #e7ecf5;
+  --muted: #97a3b8;
+  --brand: #22d3ee;
+  --on-brand: #04181c;
+  --accent: #ff5fd2;
+  --danger: #fda4af;
+  --good: #5eead4;
+}
+
+:root[data-tema='terang'] {
+  color-scheme: light;
+  --ink: #f5f7fb;
+  --panel: #ffffff;
+  --raised: #e8edf5;
+  --line: #cbd5e1;
+  --text: #111827;
+  --muted: #526075;
+  --brand: #0e7490;
+  --on-brand: #ffffff;
+  --accent: #a21caf;
+  --danger: #be123c;
+  --good: #0f766e;
+}
+
+body {
+  @apply bg-ink text-text antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .berkedip {
+    animation: berkedip 1s step-end infinite;
+  }
+}
+
+@keyframes berkedip {
+  50% {
+    opacity: 0;
+  }
+}

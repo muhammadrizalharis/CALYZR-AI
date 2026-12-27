@@ -17,7 +17,7 @@ COPY server/src ./server/src
 COPY --from=web /app/web/dist ./web/dist
 RUN mkdir /data && chown 1000:1000 /data
 USER 1000:1000
-ENV NODE_ENV=production NODE_OPTIONS=--disable-warning=ExperimentalWarning DATABASE_PATH=/data/calyzr.db
+ENV LISTEN_ADDRESS=0.0.0.0 NODE_ENV=production NODE_OPTIONS=--disable-warning=ExperimentalWarning DATABASE_PATH=/data/calyzr.db
 EXPOSE 8000
 HEALTHCHECK --interval=5s --timeout=3s CMD ["node", "-e", "fetch('http://127.0.0.1:8000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 CMD ["node", "server/src/main.ts"]

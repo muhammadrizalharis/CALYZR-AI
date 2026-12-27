@@ -41,6 +41,8 @@ export interface BaseSettings {
   /** Nilai header X-Requested-With yang wajib ada pada permintaan yang mengubah data. */
   product: string
   cookie: string
+  /** Alamat yang didengarkan. Bawaannya hanya komputer ini. */
+  host: string
   port: number
   databasePath: string
   assetsPath: string
@@ -55,6 +57,7 @@ export function baseSettings(product: string, env: Env): BaseSettings {
   return {
     product,
     cookie: `${product}_session`,
+    host: read(env, 'LISTEN_ADDRESS') ?? '127.0.0.1',
     port: number(env, 'PORT', 8000, 1, 65535),
     databasePath: read(env, 'DATABASE_PATH') ?? `${product}.db`,
     assetsPath: fileURLToPath(new URL('../../../web/dist', import.meta.url)),

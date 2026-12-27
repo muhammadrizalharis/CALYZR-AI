@@ -4,9 +4,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 folder="${1:-cadangan}"
-berkas="$folder/calyzr-$(date +%Y%m%d-%H%M%S).db"
 umask 077
 mkdir -p "$folder"
+
+# Cadangan dalam detik yang sama tidak boleh menimpa yang sudah ada.
+while berkas="$folder/calyzr-$(date +%Y%m%d-%H%M%S).db"; [ -e "$berkas" ]; do sleep 1; done
 
 trap 'rm -f "$berkas.sementara"' EXIT
 docker compose exec -T calyzr node server/src/cli.ts cadangkan >"$berkas.sementara"

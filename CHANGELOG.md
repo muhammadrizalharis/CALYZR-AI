@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## Belum dirilis
+
+- Tanpa Docker, server kini hanya mendengarkan di komputer sendiri. Sebelumnya terbuka ke seluruh jaringan. Atur
+  `LISTEN_ADDRESS` bila memang ingin dibuka. Pemasangan dengan Docker tidak terpengaruh.
+- Dua cadangan yang dibuat dalam detik yang sama tidak lagi saling menimpa.
+
 ## 1.0.0
 
 Rilis pertama edisi terbuka.

@@ -3,6 +3,6 @@ import { loadSettings } from './settings.ts'
 
 const settings = loadSettings()
 const app = build(settings)
-app.server.listen(settings.port, () => console.log(`CALYZR berjalan di port ${settings.port}`))
+app.server.listen(settings.port, settings.host, () => console.log(`CALYZR berjalan di port ${settings.port}`))
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => app.close())

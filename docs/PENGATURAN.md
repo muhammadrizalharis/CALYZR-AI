@@ -10,6 +10,7 @@ PORT=8080 ALLOW_REGISTRATION=false ./scripts/mulai.sh
 | Variabel | Bawaan | Arti |
 |---|---|---|
 | `PORT` | `8000` | Port di komputer Anda. Hanya dibuka di `127.0.0.1`. |
+| `LISTEN_ADDRESS` | `127.0.0.1` | Alamat yang didengarkan bila dijalankan tanpa Docker. Di container selalu `0.0.0.0`, dan yang membatasinya adalah `compose.yaml`. |
 | `OLLAMA_URL` | kosong | Alamat Ollama. Kosong berarti hanya penyedia bawaan yang ada. |
 | `OLLAMA_CREDITS` | `5` | Kredit tiap pertanyaan ke Ollama (1–1000). |
 | `WORD_DELAY_MS` | `20` | Jeda antarkata pada jawaban penyedia bawaan (0–1000). |

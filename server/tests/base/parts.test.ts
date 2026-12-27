@@ -69,6 +69,7 @@ test('CSV: rumus dinetralkan dan tanda baca dibungkus', () => {
 test('pengaturan: nilai yang salah menghentikan aplikasi', () => {
   const settings = baseSettings('contoh', { PORT: '', ALLOWED_HOSTS: 'Chat.Example, localhost', COOKIE_SECURE: 'TRUE' })
   assert.deepEqual([settings.port, settings.allowedHosts, settings.cookieSecure, settings.cookie], [8000, ['chat.example', 'localhost'], true, 'contoh_session'])
+  assert.equal(settings.host, '127.0.0.1')
   for (const env of [{ PORT: 'x' }, { PORT: '70000' }, { COOKIE_SECURE: 'ya' }, { SESSION_HOURS: '1.5' }]) {
     assert.throws(() => baseSettings('contoh', env), /harus/)
   }

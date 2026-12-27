@@ -84,7 +84,7 @@ Buka **http://localhost:8000**.
 **Dengan Ollama**
 
 ```bash
-OLLAMA_URL=http://host.docker.internal:11434 ./scripts/mulai.sh
+OLLAMA_URL=http://host.docker.internal:port_ollama ./scripts/mulai.sh
 ```
 
 **Pengembangan, tanpa Docker** (butuh Node.js 22.18 atau lebih baru)
